@@ -1,6 +1,6 @@
 # Altitude
 
-**The 60-second pro combine.** A booth-ready esports mini game: four 15-second drills that test real competitive skills, one score measured in metres of altitude, and a live leaderboard for a second monitor that works with the Wi-Fi off. Climb through seven cloud layers. The top one is **Cloud Nine**.
+**The 60-second pro combine.** A booth-ready esports mini-game: four 15-second drills that test real competitive skills, one score measured in meters of altitude, and a live leaderboard for a second monitor that works with the Wi-Fi off. Climb through seven cloud layers. The top one is **Cloud Nine**.
 
 Play it: **https://altitude-combine.pages.dev** · Leaderboard screen: **https://altitude-combine.pages.dev/board.html**
 
@@ -28,8 +28,8 @@ A full run is about 75 seconds from first click to leaderboard. Mouse only; keyb
 - **Resets itself.** A player who walks away is auto-saved as `???` after 30 s and the game returns to attract. Hiding the tab mid-run voids the run rather than saving a distorted score.
 - **Built for a long day.** A soak test plays 25 sessions back to back in one page and fails if the heap, DOM or listener count grows, or if frame time p95 exceeds 34 ms.
 - **Operator panel.** Ctrl+Shift+O (or hold the top-left corner for 3 s on a touch screen): event name, sound, reduced motion, open the leaderboard window, export CSV, two-step reset of today's board.
-- **Original and licence-clean.** All art is drawn in code, all sound is synthesised with WebAudio, fonts are SIL OFL. No game assets, names or sounds from any publisher.
-- **Colour-blind safe.** Threats and teammates differ in shape (diamond vs ringed circle), not only colour.
+- **Original and license-clean.** All art is drawn in code, all sound is synthesized with WebAudio, fonts are SIL OFL. No game assets, names or sounds from any publisher.
+- **Color-blind safe.** Threats and teammates differ in shape (diamond vs ringed circle), not only color.
 
 ## Scoring
 
@@ -78,6 +78,6 @@ tests/unit/    Vitest
 tests/e2e/     Playwright bot that plays through real mouse input, plus the soak test
 ```
 
-## Licence
+## License
 
 MIT. Fonts: Inter and Hedvig Letters Serif, SIL Open Font License 1.1.

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Altitude · the 60-second pro combine</title>
+<style>
+@font-face { font-family: "Hedvig Letters Serif"; src: url(assets/fonts/hedvig-letters-serif-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: Inter; src: url(assets/fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; }
+:root { --hl-w: 0%; --ink: #0b1a3a; --gold: #ffb547; --red: #ff5a4e; --blue: #5ad1ff; --glass: rgba(9, 26, 70, 0.62); --line: rgba(255,255,255,.22); --serif: "Hedvig Letters Serif", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #2a63c4; color: #fff; font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+#gp { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.sky { position: absolute; inset: 0; background: linear-gradient(#173f9a, #5f8fe8); }
+.lower { position: absolute; left: 70px; bottom: 70px; display: flex; align-items: center; gap: 22px; padding: 22px 34px 22px 24px; border-radius: 24px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+.lower .n { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-size: 34px; font-weight: 800; background: var(--gold); color: var(--ink); }
+.lower b { display: block; font-size: 46px; line-height: 1.05; }
+.lower span { display: block; font-size: 26px; opacity: .9; margin-top: 4px; }
+.pill { position: absolute; right: 60px; top: 50px; padding: 10px 20px; border-radius: 999px; font-size: 21px; font-weight: 600; background: rgba(9,26,70,.6); border: 1px solid var(--line); }
+.pill i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #7dffb0; margin-right: 10px; }
+.cap { position: absolute; left: 0; right: 0; text-align: center; }
+.h2 { font-family: var(--serif), serif; font-size: 76px; line-height: 1.06; }
+.kick { font-size: 28px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+mark { background: linear-gradient(transparent 12%, var(--gold) 12%, var(--gold) 88%, transparent 88%); background-size: var(--hl-w, 0%) 100%; background-repeat: no-repeat; color: inherit; padding: 0 8px; margin: 0 -4px; }
+.grid { position: absolute; left: 150px; right: 150px; top: 330px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.tile { padding: 34px 34px 30px; border-radius: 28px; background: var(--glass); border: 1px solid var(--line); }
+.tile .v { font-family: var(--serif), serif; font-size: 76px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 30px; font-weight: 700; margin-top: 14px; }
+.tile .d { font-size: 23px; opacity: .85; margin-top: 8px; line-height: 1.35; }
+.tile ul { list-style: none; margin-top: 12px; }
+.tile li { font: 500 23px ui-monospace, Menlo, monospace; opacity: .92; margin: 6px 0; }
+.wm { font-family: var(--serif), serif; font-size: 250px; line-height: 1; letter-spacing: -.02em; }
+.url { font-size: 40px; font-weight: 700; }
+.url small { display: block; font-size: 28px; font-weight: 500; opacity: .85; margin-top: 10px; }
+</style>
+</head>
+<body>
+<img id="gp" alt="">
+
+<section class="scene" id="s-hook"><div class="pill"><i></i>Real gameplay · recorded in Chrome</div></section>
+<section class="scene" id="s-brand"></section>
+<section class="scene" id="s-flick"><div class="lower" id="lw-flick"><div class="n">1</div><div><b>Flick</b><span>Reaction + precision · 15 s</span></div></div></section>
+<section class="scene" id="s-track"><div class="lower" id="lw-track"><div class="n">2</div><div><b>Track</b><span>Smooth tracking · 15 s</span></div></div></section>
+<section class="scene" id="s-read"><div class="lower" id="lw-read"><div class="n">3</div><div><b>Read</b><span>Decisions under pressure · 15 s</span></div></div></section>
+<section class="scene" id="s-clutch"><div class="lower" id="lw-clutch"><div class="n">4</div><div><b>Clutch</b><span>Timing under pressure · 15 s</span></div></div></section>
+<section class="scene" id="s-climb"></section>
+<section class="scene" id="s-sign"></section>
+<section class="scene" id="s-board"><div class="pill" id="bd-pill"><i></i>Second monitor · board.html · offline</div></section>
+
+<section class="scene" id="s-booth">
+  <div class="sky"></div>
+  <div class="cap kick" style="top:150px" id="bt-k">Booth-ready</div>
+  <div class="cap h2" style="top:200px" id="bt-h">Built for a <mark id="bt-hl">long event day</mark></div>
+  <div class="grid" style="top:400px">
+    <div class="tile" id="bt0"><div class="v" id="bt0v">30 s</div><div class="l">Walk away, it resets</div><div class="d">Idle results auto-save as ??? and return to attract.</div></div>
+    <div class="tile" id="bt1"><div class="v" id="bt1v"></div><div class="l">Soak test, every push</div><div class="d" id="bt1d"></div></div>
+    <div class="tile" id="bt2"><div class="v">0 Wi-Fi</div><div class="l">Offline first</div><div class="d">Service worker caches both screens. Same course for everyone each day.</div></div>
+  </div>
+</section>
+
+<section class="scene" id="s-jetbrains">
+  <div class="sky"></div>
+  <div class="cap kick" style="top:150px">How it was built</div>
+  <div class="cap h2" style="top:200px">Built in <mark id="jb-hl">IntelliJ IDEA</mark></div>
+  <div class="grid" style="top:400px">
+    <div class="tile" id="jb0"><div class="l">Run configurations</div><ul id="jb0l"></ul></div>
+    <div class="tile" id="jb1"><div class="v" id="jb1v"></div><div class="l">IDE inspections</div><div class="d" id="jb1d"></div></div>
+    <div class="tile" id="jb2"><div class="v" id="jb2v"></div><div class="l">Tests guard every change</div><div class="d" id="jb2d"></div></div>
+  </div>
+</section>
+
+<section class="scene" id="s-close">
+  <div class="sky"></div>
+  <div class="cap wm" style="top:250px" id="cl-wm">Altitude</div>
+  <div class="cap h2" style="top:540px" id="cl-line">Step up, and <mark id="cl-hl">fly</mark>.</div>
+  <div class="cap url" style="top:720px" id="cl-url">altitude-combine.pages.dev<small>github.com/lcbasu/altitude · open source, MIT</small></div>
+</section>
+
+<script src="vo/durations.js"></script>
+<script src="vo/words.js"></script>
+<script src="assets/data.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

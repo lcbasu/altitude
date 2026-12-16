@@ -12,7 +12,7 @@ function offline(): Plugin {
     apply: "build",
     generateBundle(_, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith(".map"));
-      const assets = ["/", "/board.html", "/icon.svg", "/manifest.webmanifest", "/fonts/inter-var.woff2", "/fonts/hedvig-letters-serif-latin-400-normal.woff2", ...files.filter((f) => f !== "index.html" && f !== "board.html").map((f) => "/" + f)];
+      const assets = ["/", "/board.html", "/icon.svg", "/manifest.webmanifest", ...files.filter((f) => f !== "index.html" && f !== "board.html").map((f) => "/" + f)];
       let h = 0;
       for (const c of assets.join("|")) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0;
       const version = (h >>> 0).toString(36);

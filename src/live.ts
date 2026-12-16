@@ -15,7 +15,7 @@ export type LiveMsg =
 const NAME = "altitude-live";
 
 export class Live {
-  private ch: BroadcastChannel | null;
+  private readonly ch: BroadcastChannel | null;
   constructor() {
     this.ch = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(NAME);
   }

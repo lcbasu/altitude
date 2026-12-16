@@ -10,7 +10,7 @@ interface Cloud {
 }
 
 const STOPS: [number, string, string][] = [
-  // altitude share, top colour, bottom colour
+  // altitude share, top color, bottom color
   [0.0, "#3f82e0", "#bfe0ff"],
   [0.35, "#2a63c4", "#8cc2ff"],
   [0.65, "#173f9a", "#5f8fe8"],

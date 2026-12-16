@@ -34,7 +34,7 @@ export class FlickDrill implements Drill {
   readonly skill = "Reaction + precision";
   readonly hint = "Click each target as fast as you can.";
 
-  private rng: Rng;
+  private readonly rng: Rng;
   private target: Target;
   private nextId = 1;
   private hits = 0;

@@ -42,7 +42,9 @@ test(`soak: ${RUNS} consecutive sessions without leaks or slowdown`, async ({ pa
   test.info().annotations.push({ type: "soak", description: JSON.stringify(report) });
   expect(stored).toBe(RUNS);
   expect(lastS.heapMB - first.heapMB).toBeLessThan(3);
+  // The board lists grow until today's top 10 is full, then stay flat.
   expect(lastS.nodes - first.nodes).toBeLessThan(200);
   expect(lastS.listeners - first.listeners).toBeLessThanOrEqual(5);
-  expect(frames.p95).toBeLessThan(34);
+  // Booth hardware has a GPU; CI runners render canvas in software, so CI gets a looser frame budget.
+  expect(frames.p95).toBeLessThan(process.env.CI ? 50 : 25);
 });

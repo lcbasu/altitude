@@ -8,10 +8,10 @@ import { DRILL_MS } from "./drills/drill";
 import { escapeHtml, Live, loadSettings, safeStorage, saveSettings } from "./live";
 import { Scene } from "./render/scene";
 
-const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const params = new URLSearchParams(location.search);
-// Test-only time scale (e.g. ?speed=6 for soak tests). Bounded so it can't be abused.
+// Speed multiplier for tests only (e.g. ?speed=6 for soak tests). Bounded so it can't be abused.
 const SPEED = Math.min(10, Math.max(1, Number(params.get("speed")) || 1));
 const clock = () => performance.now() * SPEED;
 
@@ -22,7 +22,7 @@ const live = new Live();
 const sfx = new Sfx();
 sfx.enabled = settings.sound;
 
-const scene = new Scene($<HTMLCanvasElement>("sky"));
+const scene = new Scene(byId<HTMLCanvasElement>("sky"));
 scene.reducedMotion = settings.reducedMotion;
 
 const session = new Session(dayKey, () => settings.event, (o, initials) => {
@@ -58,7 +58,7 @@ function topList(entries: Entry[], highlight?: string): string {
 
 function renderAttract(): void {
   const top = board.top(dayKey(), 3);
-  $("attract-top").innerHTML = top.length
+  byId("attract-top").innerHTML = top.length
     ? `<p class="kicker">Top of the sky today</p><ol class="board mini">${topList(top)}</ol>`
     : `<p class="kicker">No climbs yet today. Be the first pilot.</p>`;
 }
@@ -67,11 +67,11 @@ let initials = "";
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
 
 function renderSlots(): void {
-  $("slots").innerHTML = [0, 1, 2].map((i) => `<span class="slot ${i === initials.length ? "cur" : ""}">${escapeHtml(initials[i] ?? "")}</span>`).join("");
+  byId("slots").innerHTML = [0, 1, 2].map((i) => `<span class="slot ${i === initials.length ? "cur" : ""}">${escapeHtml(initials[i] ?? "")}</span>`).join("");
 }
 
 function buildKeys(): void {
-  $("keys").innerHTML =
+  byId("keys").innerHTML =
     LETTERS.map((l) => `<button type="button" class="key" data-k="${l}">${l}</button>`).join("") +
     `<button type="button" class="key wide" data-k="DEL" aria-label="Delete">Del</button>`;
 }
@@ -88,18 +88,19 @@ function renderResults(): void {
   const o = session.outcome!;
   const today = board.day(dayKey()).map((e) => e.altitude);
   const tier = tierFor(o.altitude);
-  $("res-tier").textContent = tier.name;
-  $("res-blurb").textContent = tier.blurb;
+  byId("res-tier").textContent = tier.name;
+  byId("res-blurb").textContent = tier.blurb;
   const pct = percentileAmong(o.altitude, today);
-  $("res-pct").textContent = !today.length ? "First pilot of the day" : pct > 0 ? `Higher than ${pct}% of today's pilots` : "Every climb counts. Go again and beat it!";
-  $("res-bars").innerHTML = o.results
+  byId("res-pct").textContent = !today.length ? "First pilot of the day" : pct > 0 ? `Higher than ${pct}% of today's pilots` : "Every climb counts. Go again and beat it!";
+  byId("res-bars").innerHTML = o.results
     .map((r, i) => {
       const name = DRILL_ORDER[i]!;
-      return `<li><span class="lbl">${name[0]!.toUpperCase() + name.slice(1)}</span><span class="bar"><i style="width:${r.score / 10}%"></i></span><span class="val">${r.score}</span><small>${escapeHtml(r.headline)}</small></li>`;
+      return `<li><span class="lbl">${name[0]!.toUpperCase() + name.slice(1)}</span><span class="bar"><i></i></span><span class="val">${r.score}</span><small>${escapeHtml(r.headline)}</small></li>`;
     })
     .join("");
+  byId("res-bars").querySelectorAll<HTMLElement>(".bar i").forEach((el, i) => (el.style.width = `${(o.results[i]?.score ?? 0) / 10}%`));
   const a = ARCHETYPES[o.archetype];
-  $("res-style").innerHTML = `<span class="kicker">Your playstyle</span><b>${a.name}</b><span>${a.line}</span>`;
+  byId("res-style").innerHTML = `<span class="kicker">Your playstyle</span><b>${a.name}</b><span>${a.line}</span>`;
   document.body.classList.remove("landed");
   initials = "";
   renderSlots();
@@ -110,9 +111,9 @@ function renderResults(): void {
 function renderSaved(): void {
   const s = session.saved!;
   const top = board.top(dayKey(), 10);
-  $("saved-kicker").textContent = s.initials === "???" ? "Saved" : `Nice flying, ${s.initials}`;
-  $("saved-rank").textContent = `#${s.rank} today`;
-  $("saved-board").innerHTML = topList(top, s.id);
+  byId("saved-kicker").textContent = s.initials === "???" ? "Saved" : `Nice flying, ${s.initials}`;
+  byId("saved-rank").textContent = `#${s.rank} today`;
+  byId("saved-board").innerHTML = topList(top, s.id);
 }
 
 session.on((e) => {
@@ -129,11 +130,11 @@ session.on((e) => {
       const r = session.results[session.results.length - 1]!;
       const next = session.drillIndex + 1;
       const id = DRILL_ORDER[next]!;
-      $("il-done").textContent = `${DRILL_ORDER[session.drillIndex]!.toUpperCase()} complete`;
-      $("il-score").textContent = `+${Math.round((r.score / 1000) * (MAX_ALTITUDE / 4)).toLocaleString("en-US")} m`;
-      $("il-evidence").textContent = r.headline;
-      $("il-next").textContent = id[0]!.toUpperCase() + id.slice(1);
-      $("il-hint").textContent = HINTS[id] ?? "";
+      byId("il-done").textContent = `${DRILL_ORDER[session.drillIndex]!.toUpperCase()} complete`;
+      byId("il-score").textContent = `+${Math.round((r.score / 1000) * (MAX_ALTITUDE / 4)).toLocaleString("en-US")} m`;
+      byId("il-evidence").textContent = r.headline;
+      byId("il-next").textContent = id[0]!.toUpperCase() + id.slice(1);
+      byId("il-hint").textContent = HINTS[id] ?? "";
     } else if (e.phase === "results") {
       renderResults();
     } else if (e.phase === "saved") {
@@ -209,7 +210,7 @@ window.addEventListener("keydown", (ev) => {
     toggleOperator();
     return;
   }
-  if (!$("operator").hidden) return;
+  if (!byId("operator").hidden) return;
   const now = clock();
   if (session.phase === "results") {
     session.input(now);
@@ -233,33 +234,33 @@ window.addEventListener("contextmenu", (ev) => ev.preventDefault());
 // ---------- operator panel ----------
 
 function toggleOperator(force?: boolean): void {
-  const p = $("operator");
+  const p = byId("operator");
   p.hidden = force === undefined ? !p.hidden : !force;
   if (!p.hidden) {
-    $<HTMLInputElement>("op-event").value = settings.event;
-    $<HTMLInputElement>("op-sound").checked = settings.sound;
-    $<HTMLInputElement>("op-motion").checked = settings.reducedMotion;
+    byId<HTMLInputElement>("op-event").value = settings.event;
+    byId<HTMLInputElement>("op-sound").checked = settings.sound;
+    byId<HTMLInputElement>("op-motion").checked = settings.reducedMotion;
     const today = board.day(dayKey());
-    $("op-stats").textContent = `${today.length} climbs today · best ${today[0]?.altitude.toLocaleString("en-US") ?? 0} m · ${board.all().length} stored`;
+    byId("op-stats").textContent = `${today.length} climbs today · best ${today[0]?.altitude.toLocaleString("en-US") ?? 0} m · ${board.all().length} stored`;
     resetArmed = false;
-    $("op-reset").textContent = "Reset today's board";
+    byId("op-reset").textContent = "Reset today's board";
   }
 }
 
 let resetArmed = false;
 function applySettings(): void {
-  settings.event = $<HTMLInputElement>("op-event").value.trim().slice(0, 40) || "Booth";
-  settings.sound = $<HTMLInputElement>("op-sound").checked;
-  settings.reducedMotion = $<HTMLInputElement>("op-motion").checked;
+  settings.event = byId<HTMLInputElement>("op-event").value.trim().slice(0, 40) || "Booth";
+  settings.sound = byId<HTMLInputElement>("op-sound").checked;
+  settings.reducedMotion = byId<HTMLInputElement>("op-motion").checked;
   sfx.enabled = settings.sound;
   scene.reducedMotion = settings.reducedMotion;
   saveSettings(storage, settings);
   live.send({ type: "settings" });
 }
-for (const id of ["op-event", "op-sound", "op-motion"]) $(id).addEventListener("change", applySettings);
-$("op-close").addEventListener("click", () => toggleOperator(false));
-$("op-board").addEventListener("click", () => window.open("/board.html", "altitude-board", "popup,width=1280,height=720"));
-$("op-csv").addEventListener("click", () => {
+for (const id of ["op-event", "op-sound", "op-motion"]) byId(id).addEventListener("change", applySettings);
+byId("op-close").addEventListener("click", () => toggleOperator(false));
+byId("op-board").addEventListener("click", () => window.open("/board.html", "altitude-board", "popup,width=1280,height=720"));
+byId("op-csv").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([board.toCSV()], { type: "text/csv" }));
   const a = document.createElement("a");
   a.href = url;
@@ -267,15 +268,15 @@ $("op-csv").addEventListener("click", () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-$("op-reset").addEventListener("click", () => {
+byId("op-reset").addEventListener("click", () => {
   if (!resetArmed) {
     resetArmed = true;
-    $("op-reset").textContent = "Click again to reset";
+    byId("op-reset").textContent = "Click again to reset";
     return;
   }
   const n = board.clearDay(dayKey());
   live.send({ type: "reset" });
-  $("op-reset").textContent = `Cleared ${n}`;
+  byId("op-reset").textContent = `Cleared ${n}`;
   resetArmed = false;
   renderAttract();
 });
@@ -308,9 +309,9 @@ function loop(): void {
     const left = Math.ceil((TIMING.introMs - session.elapsed(now)) / 1000);
     if (left !== lastCount && left > 0) {
       lastCount = left;
-      $("count").textContent = String(left);
-      $("intro-kicker").textContent = "Drill 1 of 4 · Flick";
-      $("intro-hint").textContent = HINTS.flick!;
+      byId("count").textContent = String(left);
+      byId("intro-kicker").textContent = "Drill 1 of 4 · Flick";
+      byId("intro-hint").textContent = HINTS.flick!;
       sfx.tick(false);
     }
   }
@@ -322,14 +323,14 @@ function loop(): void {
     const e = 1 - Math.pow(1 - k, 3);
     altitude = Math.round(climb.to * e);
     height01 = 0.1 + (0.9 * altitude) / MAX_ALTITUDE;
-    if (altitude !== shown) $("res-alt").textContent = `${altitude.toLocaleString("en-US")} m`;
+    if (altitude !== shown) byId("res-alt").textContent = `${altitude.toLocaleString("en-US")} m`;
     if (k >= 1 && !climb.landed) {
       climb.landed = true;
       document.body.classList.add("landed");
       sfx.fanfare();
     }
     const left = Math.max(0, Math.ceil((TIMING.resultsIdleMs - (now - session.lastInput)) / 1000));
-    $("autosave").textContent = `Auto-saves in ${left}s`;
+    byId("autosave").textContent = `Auto-saves in ${left}s`;
     scene.sky.scroll += dtReal * (1 - k) * 2.2;
   } else if (phase === "attract") {
     height01 = 0.12;

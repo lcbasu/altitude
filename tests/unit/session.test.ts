@@ -29,7 +29,7 @@ describe("session loop", () => {
     s.submit("LOK", now);
     expect(saved).toEqual(["LOK:0"]);
     expect(s.phase).toBe("saved");
-    now = run(s, now, now + TIMING.savedMs + 50);
+    run(s, now, now + TIMING.savedMs + 50);
     expect(s.phase).toBe("attract");
     expect(phases).toEqual(["intro", "drill", "interlude", "drill", "interlude", "drill", "interlude", "drill", "results", "saved", "attract"]);
   });
@@ -61,7 +61,7 @@ describe("session loop", () => {
     expect(s.phase).toBe("attract");
     expect(s.results).toHaveLength(0);
     s.start(now);
-    now = run(s, now, now + TIMING.introMs + 100);
+    run(s, now, now + TIMING.introMs + 100);
     expect(s.drillIndex).toBe(0);
     expect(s.saved).toBeNull();
   });

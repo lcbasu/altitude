@@ -7,7 +7,7 @@ import { DRILL_ORDER, MAX_ALTITUDE, tierFor } from "../core/scoring";
 import { escapeHtml, Live, loadSettings, safeStorage, type LiveMsg } from "../live";
 import { Scene } from "../render/scene";
 
-const $ = (id: string) => document.getElementById(id)!;
+const byId = (id: string) => document.getElementById(id)!;
 const storage = safeStorage();
 const board = new Leaderboard(storage ?? new MemoryStorage());
 const scene = new Scene(document.getElementById("sky") as HTMLCanvasElement);
@@ -18,8 +18,8 @@ let liveAt = 0;
 function render(): void {
   const day = dayKey();
   const top = board.top(day, 10);
-  $("tv-event").textContent = `${loadSettings(storage).event} · ${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}`;
-  $("tv-list").innerHTML = top.length
+  byId("tv-event").textContent = `${loadSettings(storage).event} · ${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}`;
+  byId("tv-list").innerHTML = top.length
     ? top
         .map(
           (e, i) =>
@@ -27,21 +27,22 @@ function render(): void {
         )
         .join("")
     : `<li class="empty">The sky is empty. First climb takes the top spot.</li>`;
-  $("tv-plays").textContent = String(board.day(day).length);
+  byId("tv-plays").textContent = String(board.day(day).length);
   const best = board.best(1)[0];
-  $("tv-best").innerHTML = best ? `${best.altitude.toLocaleString("en-US")} m <small>${escapeHtml(best.initials)}</small>` : "–";
+  byId("tv-best").innerHTML = best ? `${best.altitude.toLocaleString("en-US")} m <small>${escapeHtml(best.initials)}</small>` : "–";
   renderNow();
 }
 
 function renderNow(): void {
   const flying = nowFlying && Date.now() - liveAt < 8000 && nowFlying.phase !== "attract" && nowFlying.phase !== "saved";
   if (!flying || !nowFlying) {
-    $("tv-now").innerHTML = `<p class="kicker">Now flying</p><div class="stat dim">Waiting for a pilot</div>`;
+    byId("tv-now").innerHTML = `<p class="kicker">Now flying</p><div class="stat dim">Waiting for a pilot</div>`;
     return;
   }
   const drill = DRILL_ORDER[nowFlying.drill];
   const label = nowFlying.phase === "results" ? "Landing" : drill ? `Drill ${nowFlying.drill + 1}/4 · ${drill[0]!.toUpperCase()}${drill.slice(1)}` : "Taking off";
-  $("tv-now").innerHTML = `<p class="kicker">Now flying</p><div class="stat">${nowFlying.altitude.toLocaleString("en-US")} m</div><div class="sub">${label} · ${tierFor(nowFlying.altitude).name}</div><div class="gauge"><i style="width:${(100 * nowFlying.altitude) / MAX_ALTITUDE}%"></i></div>`;
+  byId("tv-now").innerHTML = `<p class="kicker">Now flying</p><div class="stat">${nowFlying.altitude.toLocaleString("en-US")} m</div><div class="sub">${label} · ${tierFor(nowFlying.altitude).name}</div><div class="gauge"><i></i></div>`;
+  byId("tv-now").querySelector<HTMLElement>(".gauge i")!.style.width = `${(100 * nowFlying.altitude) / MAX_ALTITUDE}%`;
 }
 
 new Live().on((msg) => {

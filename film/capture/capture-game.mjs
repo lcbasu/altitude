@@ -2,7 +2,7 @@
 // A human-paced bot plays through real mouse input (no game hooks are written to, only read for target positions).
 //   node capture/capture-game.mjs <name> <url> <mode>
 //   mode: run (attract -> 4 drills -> results -> initials -> saved) | board (board page, a live entry lands)
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -68,6 +68,8 @@ const marks = {};
 const t0 = Date.now();
 marks.t0epoch = t0 / 1000;
 const mark = (k) => (marks[k] = (Date.now() - t0) / 1000);
+marks.clicks = [];
+const click = async (p) => { marks.clicks.push((Date.now() - t0) / 1000); await p.mouse.down(); await p.waitForTimeout(40); await p.mouse.up(); };
 
 const api = (p) => p.evaluate(() => { const a = window.__altitude; return { phase: a.phase(), drill: a.drill(), t: a.drillTime(), ents: a.entities(), ideal: a.clutchIdeal() }; });
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -103,7 +105,7 @@ async function playHuman(p) {
       seen.add(e.id + ":" + Math.round(e.x));
       await p.waitForTimeout(rnd(70, 140));
       await glide(p, e.screen.x + rnd(-10, 10), e.screen.y + rnd(-10, 10), rnd(140, 210));
-      await p.mouse.down(); await p.waitForTimeout(40); await p.mouse.up();
+      await click(p);
       continue;
     }
     if (s.drill === "clutch") {
@@ -111,7 +113,7 @@ async function playHuman(p) {
       if (!e || s.ideal === null) { await p.waitForTimeout(10); continue; }
       if (Math.hypot(cur.x - e.screen.x, cur.y - e.screen.y) > 30) await glide(p, e.screen.x + rnd(-15, 15), e.screen.y + rnd(-15, 15), 220);
       const s2 = await api(p);
-      if (s2.ideal !== null && s2.t !== null && s2.t >= s2.ideal - 30 + rnd(-25, 25)) { await p.mouse.down(); await p.waitForTimeout(40); await p.mouse.up(); }
+      if (s2.ideal !== null && s2.t !== null && s2.t >= s2.ideal - 30 + rnd(-25, 25)) await click(p);
       else await p.waitForTimeout(4);
     }
   }
@@ -119,7 +121,7 @@ async function playHuman(p) {
 
 if (mode === "run") {
   await glide(page, 1100, 640, 600);
-  await page.waitForTimeout(2600);
+  await page.waitForTimeout(7000);
   mark("click");
   await page.mouse.down(); await page.waitForTimeout(50); await page.mouse.up();
   await playHuman(page);

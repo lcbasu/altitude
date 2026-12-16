@@ -4,7 +4,7 @@ import { ARENA_H, ARENA_W, DRILL_MS, type Drill, type DrillResult, type Entity, 
 
 /**
  * READ: shapes pop up; click the red diamonds (threats), never the blue circles (teammates).
- * A go/no-go test of decision speed and discipline. Shape AND colour differ, so it is colour-blind safe.
+ * A go/no-go test of decision speed and discipline. Shape AND color differ, so it is color-blind safe.
  */
 export const READ = {
   radius: 44,

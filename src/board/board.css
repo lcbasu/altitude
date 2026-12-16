@@ -8,8 +8,8 @@ body.tv { user-select: none; }
 .tv-side { display: grid; gap: 1.6vh; align-content: start; }
 .card { padding: 2vh 1.6vw; background: var(--glass); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(6px); }
 .card .kicker { margin-bottom: .3em; }
-.stat { font-family: var(--serif); font-size: clamp(36px, 4vw, 76px); line-height: 1.05; font-variant-numeric: tabular-nums; }
-.stat small { font-family: var(--sans); font-size: .4em; font-weight: 800; letter-spacing: .08em; opacity: .85; }
+.stat { font-family: var(--serif), serif; font-size: clamp(36px, 4vw, 76px); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat small { font-family: var(--sans), sans-serif; font-size: .4em; font-weight: 800; letter-spacing: .08em; opacity: .85; }
 .stat.dim { opacity: .6; font-size: clamp(24px, 2.4vw, 42px); }
 .sub { font-size: clamp(15px, 1.3vw, 22px); opacity: .9; margin-top: .3em; }
 .gauge { height: 12px; margin-top: 1.2vh; background: rgba(255,255,255,.2); border-radius: 6px; overflow: hidden; }

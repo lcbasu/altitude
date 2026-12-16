@@ -22,8 +22,8 @@ export class TrackDrill implements Drill {
   readonly skill = "Smooth tracking";
   readonly hint = "Keep your cursor on the orb. No clicking.";
 
-  private w: number[];
-  private ph: number[];
+  private readonly w: number[];
+  private readonly ph: number[];
   private px: number | null = null;
   private py = 0;
   private last = 0;

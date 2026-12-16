@@ -41,7 +41,7 @@ const MAX_PARTICLES = 400;
 
 export class Scene {
   readonly sky = new Sky();
-  private ctx: CanvasRenderingContext2D;
+  private readonly ctx: CanvasRenderingContext2D;
   private dpr = 1;
   w = 0;
   h = 0;
