@@ -95,7 +95,7 @@ async function playHuman(p) {
     if (s.phase !== "drill") { await p.waitForTimeout(20); continue; }
     if (s.drill === "track") {
       const e = s.ents[0];
-      if (e) { cur = { x: cur.x + (e.screen.x - cur.x) * 0.55 + rnd(-6, 6), y: cur.y + (e.screen.y - cur.y) * 0.55 + rnd(-6, 6) }; await p.mouse.move(cur.x, cur.y); }
+      if (e) { cur = { x: cur.x + (e.screen.x - cur.x) * 0.22 + rnd(-9, 9), y: cur.y + (e.screen.y - cur.y) * 0.22 + rnd(-9, 9) }; await p.mouse.move(cur.x, cur.y); }
       await p.waitForTimeout(12);
       continue;
     }
@@ -165,8 +165,9 @@ const list = frames.map((ts, i) => {
   return `file '${path.join(fdir, `f${String(i).padStart(5, "0")}.jpg`)}'\nduration ${(next - ts).toFixed(4)}`;
 });
 writeFileSync(path.join(fdir, "list.txt"), list.join("\n") + `\nfile '${path.join(fdir, `f${String(frames.length - 1).padStart(5, "0")}.jpg`)}'\n`);
-mkdirSync(path.join(dir, "clips"), { recursive: true });
-execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(fdir, "list.txt"), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-preset", "medium", path.join(dir, "clips", name + ".mp4")]);
+const cdir = path.join(dir, "..", "clips");
+mkdirSync(cdir, { recursive: true });
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(fdir, "list.txt"), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-preset", "medium", path.join(cdir, name + ".mp4")]);
 const span = frames.length ? frames[frames.length - 1] - frames[0] : 0;
-writeFileSync(path.join(dir, "clips", name + ".json"), JSON.stringify({ firstFrameEpoch: frames[0], frames: frames.length, seconds: +span.toFixed(2), fps: +(frames.length / span).toFixed(1), marks }, null, 1));
+writeFileSync(path.join(cdir, name + ".json"), JSON.stringify({ firstFrameEpoch: frames[0], frames: frames.length, seconds: +span.toFixed(2), fps: +(frames.length / span).toFixed(1), marks }, null, 1));
 console.log(name, frames.length, "frames", span.toFixed(1), "s", (frames.length / span).toFixed(1), "fps", JSON.stringify(marks));

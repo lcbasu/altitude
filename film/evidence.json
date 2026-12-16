@@ -1,0 +1,7 @@
+{
+ "_sources": "soak: local `npx playwright test` 16 Dec 2026 (SOAK line); inspect: scripts/inspect.sh runs 16 Dec 2026; tests: vitest + playwright counts; runConfigs: .idea/runConfigurations/*.xml",
+ "soak": { "runs": 25, "heapStart": 2.59, "heapEnd": 2.74, "listeners": 32, "frameP95": 17.5 },
+ "inspect": { "value": "0 errors", "detail": "Headless IntelliJ inspections with the committed profile found 8 errors and a vulnerable test library. All fixed; a full run takes 14 s." },
+ "tests": { "unit": 36, "e2e": 7 },
+ "runConfigs": ["Dev server", "Unit tests (Vitest)", "E2E + soak (Playwright)", "Production build"]
+}

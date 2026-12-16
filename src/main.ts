@@ -91,7 +91,13 @@ function renderResults(): void {
   byId("res-tier").textContent = tier.name;
   byId("res-blurb").textContent = tier.blurb;
   const pct = percentileAmong(o.altitude, today);
-  byId("res-pct").textContent = !today.length ? "First pilot of the day" : pct > 0 ? `Higher than ${pct}% of today's pilots` : "Every climb counts. Go again and beat it!";
+  byId("res-pct").textContent = !today.length
+    ? "First pilot of the day"
+    : pct >= 100
+      ? "Highest climb of the day so far!"
+      : pct > 0
+        ? `Higher than ${pct}% of today's pilots`
+        : "Every climb counts. Go again and beat it!";
   byId("res-bars").innerHTML = o.results
     .map((r, i) => {
       const name = DRILL_ORDER[i]!;

@@ -8,3 +8,8 @@ film/vo/*.wav
 film/vo11/
 .env
 .DS_Store
+film/clips/
+film/capture/frames-*/
+film/narration.txt
+film/assets/data.js
+film/vo/
