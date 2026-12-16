@@ -1,0 +1,100 @@
+1
+00:00:00,550 --> 00:00:02,554
+You've got one minute in the booth line.
+
+2
+00:00:02,554 --> 00:00:05,310
+What if that minute showed you how good you really are?
+
+3
+00:00:07,090 --> 00:00:08,709
+This is Altitude.
+
+4
+00:00:08,709 --> 00:00:11,470
+The sixty-second pro combine.
+
+5
+00:00:13,290 --> 00:00:15,349
+Four drills, fifteen seconds each.
+
+6
+00:00:15,349 --> 00:00:17,710
+Flick tests raw reaction and precision.
+
+7
+00:00:23,090 --> 00:00:26,410
+Track keeps your crosshair glued to a target that keeps speeding up.
+
+8
+00:00:32,090 --> 00:00:33,981
+Read is pure decision making.
+
+9
+00:00:33,981 --> 00:00:37,110
+Hit the red diamonds, never your blue teammates.
+
+10
+00:00:41,690 --> 00:00:43,785
+And Clutch is timing under pressure.
+
+11
+00:00:43,785 --> 00:00:46,230
+Click the instant the ring meets the core.
+
+12
+00:00:51,290 --> 00:00:52,702
+Your score is altitude.
+
+13
+00:00:52,702 --> 00:00:56,386
+Climb through seven cloud layers, all the way to Cloud Nine,
+
+14
+00:00:56,386 --> 00:00:59,210
+with the evidence for every drill right there.
+
+15
+00:01:00,910 --> 00:01:03,790
+Three letters, mouse only, and you're on the board.
+
+16
+00:01:07,110 --> 00:01:11,696
+The second screen follows every run live and updates the instant you save,
+
+17
+00:01:11,696 --> 00:01:12,998
+with no Wi-Fi at all.
+
+18
+00:01:12,998 --> 00:01:17,150
+Everyone gets the same course each day, so the leaderboard is fair.
+
+19
+00:01:20,610 --> 00:01:22,615
+It's built for a long event day.
+
+20
+00:01:22,615 --> 00:01:25,184
+Walk away and it saves and resets itself.
+
+21
+00:01:25,184 --> 00:01:30,510
+Our soak test plays twenty-five runs back to back with flat memory and smooth frames.
+
+22
+00:01:33,110 --> 00:01:34,406
+Built in IntelliJ IDEA,
+
+23
+00:01:34,406 --> 00:01:38,070
+with its inspections and a full test suite guarding every change.
+
+24
+00:01:42,610 --> 00:01:43,503
+Altitude.
+
+25
+00:01:43,503 --> 00:01:45,190
+Step up, and fly.
+

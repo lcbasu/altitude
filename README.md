@@ -2,7 +2,7 @@
 
 **The 60-second pro combine.** A booth-ready esports mini-game: four 15-second drills that test real competitive skills, one score measured in meters of altitude, and a live leaderboard for a second monitor that works with the Wi-Fi off. Climb through seven cloud layers. The top one is **Cloud Nine**.
 
-Play it: **https://altitude-combine.pages.dev** · Leaderboard screen: **https://altitude-combine.pages.dev/board.html**
+Play it: **https://altitude-combine.pages.dev** · Leaderboard screen: **https://altitude-combine.pages.dev/board.html** · Demo video (1:49): **https://youtu.be/Z6l7RWIHgu0**
 
 Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026, Category 3 (Event Mini Game), with IntelliJ IDEA Ultimate.
 

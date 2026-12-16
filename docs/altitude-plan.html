@@ -633,7 +633,7 @@ flowchart LR
 <script>
 (function () {
   // Task tracker data. Statuses: To do, In progress, Needs your decision, Blocked, Done, Moved.
-  var UPDATED = "16 December 2026, 20:00 IST";
+  var UPDATED = "16 December 2026, 20:45 IST";
   var STAGES = [
     { k: "now", label: "Build" },
     { k: "next", label: "Ship" },
@@ -645,11 +645,11 @@ flowchart LR
     { id: 2, s: "now", st: "Done", size: "M", t: "Game core: drills, scoring, session, leaderboard", what: "Pure TypeScript modules", why: "Testable without a browser", how: "Vitest", done: "Unit tests green", ref: "src/core, src/drills" },
     { id: 3, s: "now", st: "Done", size: "M", t: "Renderer, screens, board, operator, offline", what: "Canvas sky, DOM overlays, board.html, service worker", why: "Booth experience", how: "Vite build", done: "Screenshots reviewed", ref: "src/render, src/board" },
     { id: 4, s: "now", st: "Done", size: "S", t: "E2E bot + soak test", what: "Playwright plays via real mouse; 25-run soak", why: "Prove booth endurance", how: "Playwright + CDP metrics", done: "CI green", ref: "tests/e2e" },
-    { id: 5, s: "now", st: "In progress", size: "S", t: "IntelliJ inspections clean", what: "Headless inspect.sh with committed profile", why: "JetBrains tool evidence + quality", how: "scripts/inspect.sh", done: "No errors/warnings left", ref: ".idea/" },
-    { id: 6, s: "next", st: "To do", size: "S", t: "Public repo + CI + Cloudflare Pages", what: "lcbasu/altitude, altitude-combine.pages.dev", why: "Judges need code and a live link", how: "gh, wrangler", done: "Live URL loads, CI green", ref: "" },
-    { id: 7, s: "next", st: "To do", size: "M", t: "Demo film, public on YouTube", what: "Under 3 min, AI narration, synth score", why: "Presentation criterion", how: "leapfrog film pipeline", done: "Public YouTube URL", ref: "film/" },
-    { id: 8, s: "next", st: "To do", size: "S", t: "AI_SHOWCASE.md bonus entry", what: "Case study of the AI + IntelliJ workflow", why: "$1,000 bonus", how: "Repo file", done: "Linked in submission", ref: "AI_SHOWCASE.md" },
-    { id: 9, s: "next", st: "To do", size: "S", t: "Fill Devpost submission", what: "All fields except sworn checkboxes", why: "Entry", how: "Chrome", done: "Draft saved", ref: "" },
+    { id: 5, s: "now", st: "Done", size: "S", t: "IntelliJ inspections clean", what: "Headless inspect.sh with committed profile", why: "JetBrains tool evidence + quality", how: "scripts/inspect.sh", done: "0 errors (was 8); 44 reviewed non-template findings", ref: ".idea/, scripts/inspect.sh" },
+    { id: 6, s: "next", st: "Done", size: "S", t: "Public repo + CI + Cloudflare Pages", what: "lcbasu/altitude, altitude-combine.pages.dev", why: "Judges need code and a live link", how: "gh, wrangler", done: "Live URL loads, CI green, e2e passes on production", ref: "github.com/lcbasu/altitude" },
+    { id: 7, s: "next", st: "Needs your decision", size: "M", t: "Demo film, public on YouTube", what: "Under 3 min, AI narration, synth score", why: "Presentation criterion", how: "leapfrog film pipeline", done: "Uploaded Unlisted: youtu.be/Z6l7RWIHgu0 (1:49). Devpost needs it Public: Lokesh switches it", ref: "film/" },
+    { id: 8, s: "next", st: "Done", size: "S", t: "AI_SHOWCASE.md bonus entry", what: "Case study of the AI + IntelliJ workflow", why: "$1,000 bonus", how: "Repo file", done: "Linked in submission", ref: "AI_SHOWCASE.md" },
+    { id: 9, s: "next", st: "In progress", size: "S", t: "Fill Devpost submission", what: "All fields except sworn checkboxes", why: "Entry", how: "Chrome", done: "Steps 1 saved; 2 blocked on public video; 3 filled except sworn boxes", ref: "docs/devpost-story.md" },
     { id: 10, s: "decide", st: "Needs your decision", size: "S", t: "Tick eligibility boxes and submit", what: "Sworn statements on Devpost", why: "Only the entrant can attest", how: "Devpost UI", done: "Submitted", ref: "" }
   ];
   var stageLabel = {}; STAGES.forEach(function (s) { stageLabel[s.k] = s.label; });
