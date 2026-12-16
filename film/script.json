@@ -1,0 +1,17 @@
+{
+ "voice": "ElevenLabs Rachelle (G3Il95iGz0lclzMySk7L), eleven_v3. AI narration; the hackathon rules have no own-voice clause.",
+ "scenes": [
+  {"id": "hook", "tag": "excited", "line": "You've got one minute in the booth line. What if that minute showed you how good you really are?", "shows": "Attract screen: wordmark, the four drills, today's top three."},
+  {"id": "brand", "tag": "confident", "line": "This is Altitude. The sixty-second pro combine.", "shows": "Wordmark over the sky; the first click."},
+  {"id": "flick", "tag": "energetic", "line": "Four drills, fifteen seconds each. Flick tests raw reaction and precision.", "shows": "Real gameplay: Flick."},
+  {"id": "track", "tag": "focused", "line": "Track keeps your crosshair glued to a target that keeps speeding up.", "shows": "Real gameplay: Track."},
+  {"id": "read", "tag": "serious", "line": "Read is pure decision making. Hit the red diamonds, never your blue teammates.", "shows": "Real gameplay: Read."},
+  {"id": "clutch", "tag": "intense", "line": "And Clutch is timing under pressure. Click the instant the ring meets the core.", "shows": "Real gameplay: Clutch."},
+  {"id": "climb", "tag": "excited", "line": "Your score is altitude. Climb through seven cloud layers, all the way to Cloud Nine, with the evidence for every drill right there.", "shows": "Results: altitude counts up, tier lands, per-drill bars with hits and reaction times."},
+  {"id": "sign", "tag": "warm", "line": "Three letters, mouse only, and you're on the board.", "shows": "Initials picked on the on-screen keys, saved, rank shown."},
+  {"id": "board", "tag": "confident", "line": "The second screen follows every run live and updates the instant you save, with no Wi-Fi at all. Everyone gets the same course each day, so the leaderboard is fair.", "shows": "board.html: Now flying gauge, then the new entry lands and flashes."},
+  {"id": "booth", "tag": "reassuring", "line": "It's built for a long event day. Walk away and it saves and resets itself. Our soak test plays twenty-five runs back to back with flat memory and smooth frames.", "shows": "Booth-ready checklist with the real soak numbers."},
+  {"id": "jetbrains", "tag": "proud", "line": "Built in IntelliJ IDEA, with its inspections and a full test suite guarding every change.", "shows": "Real evidence: run configurations, inspection result, test counts, CI."},
+  {"id": "close", "tag": "excited", "line": "Altitude. Step up, and fly.", "shows": "Wordmark, live URL, repo."}
+ ]
+}

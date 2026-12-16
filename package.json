@@ -1,0 +1,28 @@
+{
+  "name": "altitude",
+  "version": "1.0.0",
+  "description": "The 60-second pro combine: a booth-ready esports mini game with an offline live leaderboard.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 4317",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "soak": "playwright test tests/e2e/soak.spec.ts",
+    "typecheck": "tsc",
+    "inspect": "bash scripts/inspect.sh"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

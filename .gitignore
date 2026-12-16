@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+film/out/
+film/node_modules
+film/vo/*.wav
+film/vo11/
+.env
+.DS_Store

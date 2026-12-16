@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Altitude · the 60-second pro combine</title>
+<meta name="description" content="A booth-ready esports mini game: four 15-second pro drills, one altitude score, a live offline leaderboard. Reach Cloud Nine.">
+<meta name="theme-color" content="#2a63c4">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main id="ui">
+  <section id="s-attract" class="screen" data-phase="attract" aria-live="polite">
+    <p class="kicker">The 60-second pro combine</p>
+    <h1 class="wordmark">Altitude</h1>
+    <p class="tag">Four pro drills. Fifteen seconds each. <b>How high can you climb?</b></p>
+    <ol class="drills">
+      <li><span class="ico ico-flick"></span><b>Flick</b><small>reaction</small></li>
+      <li><span class="ico ico-track"></span><b>Track</b><small>tracking</small></li>
+      <li><span class="ico ico-read"></span><b>Read</b><small>decisions</small></li>
+      <li><span class="ico ico-clutch"></span><b>Clutch</b><small>timing</small></li>
+    </ol>
+    <button id="start" class="cta" type="button">Click anywhere to take off</button>
+    <div class="today" id="attract-top"></div>
+  </section>
+
+  <section id="s-intro" class="screen" data-phase="intro">
+    <p class="kicker" id="intro-kicker">Drill 1 of 4</p>
+    <div class="count" id="count">3</div>
+    <p class="tag" id="intro-hint"></p>
+  </section>
+
+  <section id="s-interlude" class="screen" data-phase="interlude">
+    <p class="kicker" id="il-done"></p>
+    <div class="big" id="il-score"></div>
+    <p class="evidence" id="il-evidence"></p>
+    <div class="next"><span>Next</span><b id="il-next"></b><small id="il-hint"></small></div>
+  </section>
+
+  <section id="s-results" class="screen" data-phase="results">
+    <div class="res-grid">
+      <div class="res-main">
+        <p class="kicker">You reached</p>
+        <div class="alt" id="res-alt">0 m</div>
+        <div class="tier" id="res-tier"></div>
+        <p class="tag" id="res-blurb"></p>
+        <p class="pct" id="res-pct"></p>
+        <ul class="bars" id="res-bars"></ul>
+        <div class="style" id="res-style"></div>
+      </div>
+      <div class="res-side">
+        <p class="kicker">Sign the leaderboard</p>
+        <div class="slots" id="slots" aria-live="polite"></div>
+        <div class="keys" id="keys" role="group" aria-label="Pick your initials"></div>
+        <button id="done" class="cta small" type="button">Save my altitude</button>
+        <p class="hint" id="autosave"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-saved" class="screen" data-phase="saved">
+    <p class="kicker" id="saved-kicker"></p>
+    <h2 class="rank" id="saved-rank"></h2>
+    <ol class="board" id="saved-board"></ol>
+    <p class="hint">Next pilot: click anywhere to take off</p>
+  </section>
+</main>
+
+<aside id="operator" hidden aria-label="Operator panel">
+  <h2>Operator</h2>
+  <label>Event name <input id="op-event" maxlength="40"></label>
+  <label class="row"><input type="checkbox" id="op-sound"> Sound</label>
+  <label class="row"><input type="checkbox" id="op-motion"> Reduced motion</label>
+  <p id="op-stats"></p>
+  <div class="op-actions">
+    <button type="button" id="op-board">Open leaderboard window</button>
+    <button type="button" id="op-csv">Export CSV</button>
+    <button type="button" id="op-reset">Reset today's board</button>
+    <button type="button" id="op-close">Close</button>
+  </div>
+  <p class="hint">Open with Ctrl+Shift+O, or hold the top-left corner for 3 s.</p>
+</aside>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

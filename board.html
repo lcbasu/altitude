@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altitude · leaderboard</title>
+<meta name="theme-color" content="#0d2466">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body class="tv">
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="tv-grid">
+  <header class="tv-head">
+    <h1 class="wordmark sm">Altitude</h1>
+    <p class="kicker" id="tv-event"></p>
+  </header>
+  <section class="tv-board">
+    <p class="kicker">Top of the sky · today</p>
+    <ol class="board" id="tv-list"></ol>
+  </section>
+  <section class="tv-side">
+    <div class="card" id="tv-now"></div>
+    <div class="card"><p class="kicker">Climbs today</p><div class="stat" id="tv-plays">0</div></div>
+    <div class="card"><p class="kicker">Best ever</p><div class="stat" id="tv-best">–</div></div>
+    <div class="card cta-card"><b>Can you reach Cloud Nine?</b><span>60 seconds. Four drills. Step up and fly.</span></div>
+  </section>
+</main>
+<script type="module" src="/src/board/main.ts"></script>
+</body>
+</html>
